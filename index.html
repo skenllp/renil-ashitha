@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Renil &amp; Ashitha — Wedding Invitation</title>
+<meta name="description" content="Renil Samuel John &amp; Ashitha Reji — Wedding Ceremony on Monday, 28 December 2026, 11:00 AM at St. Mary's Orthodox Syrian Church, Kottoor, Thiruvalla, followed by reception at the Auditorium of St. Mary's Syrian Orthodox Church, Kottoor, Thiruvalla.">
+<meta name="theme-color" content="#2a0a0e">
+
+<!-- ============================================================
+     PRODUCTION DOMAIN — edit the three URLs below (canonical, og:url,
+     og:image) and twitter:image once the final public address is known.
+     The share image is assets/share-renil-ashitha.jpg (1200x630). If you change
+     the preview image, save it under a NEW file name and update both tags,
+     because WhatsApp / Facebook cache previews by image URL.
+     script.js reads og:url for sharing.
+     ============================================================ -->
+<link rel="canonical" href="https://renil-ashitha-wedding.vercel.app/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Renil &amp; Ashitha">
+<meta property="og:title" content="Renil &amp; Ashitha — Wedding Invitation">
+<meta property="og:description" content="Wedding Ceremony · Monday, 28 December 2026 · 11:00 AM · St. Mary's Orthodox Syrian Church, Kottoor, Thiruvalla · Followed by reception at the Auditorium">
+<meta property="og:url" content="https://renil-ashitha-wedding.vercel.app/">
+<meta property="og:image" content="https://renil-ashitha-wedding.vercel.app/assets/share-renil-ashitha.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Renil Samuel John &amp; Ashitha Reji — Wedding Ceremony, Monday, 28 December 2026">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Renil &amp; Ashitha — Wedding Invitation">
+<meta name="twitter:description" content="Wedding Ceremony · Mon, 28 December 2026 · 11:00 AM · St. Mary's Orthodox Syrian Church, Kottoor, Thiruvalla">
+<meta name="twitter:image" content="https://renil-ashitha-wedding.vercel.app/assets/share-renil-ashitha.jpg">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/images/invitation-background.webp">
+<script>
+  document.documentElement.classList.add('js');
+  /* Intro already seen in this tab? Skip it before first paint (no flash). */
+  try { if (sessionStorage.getItem('ra-intro-seen') === '1') document.documentElement.classList.add('skip-intro'); } catch (e) {}
+</script>
+<link rel="stylesheet" href="style.css">
+<script defer src="script.js"></script>
+</head>
+<body>
+<svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
+  <filter id="deckle" x="-2%" y="-1%" width="104%" height="102%"><feTurbulence type="fractalNoise" baseFrequency=".04" numOctaves="3" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="6"/></filter>
+</svg>
+
+<!-- ═════════════ 01 · OPENING ENVELOPE ═════════════ -->
+<div id="intro" class="intro" role="dialog" aria-modal="true" aria-label="Open the invitation">
+  <!-- 9:16 frame: shows the video's FIRST FRAME as the opening backdrop, then plays it.
+       .intro__card sits exactly on the blank ivory card of the final frame. -->
+  <div class="intro__frame" id="introFrame" aria-hidden="true">
+    <video id="introVideo" class="intro__video" muted playsinline preload="auto" poster="assets/video/poster.jpg" tabindex="-1">
+      <source src="assets/video/envelope-open.mp4" type="video/mp4">
+    </video>
+    <div class="intro__card">
+      <p class="ic__n">Renil</p>
+      <p class="ic__amp">&amp;</p>
+      <p class="ic__n">Ashitha</p>
+      <div class="ic__rule"></div>
+      <p class="ic__ev"><span>Wedding Ceremony</span> 28 · 12 · 2026</p>
+    </div>
+  </div>
+
+  <!-- CSS envelope: shown ONLY if the video is missing or cannot play -->
+  <div class="stage" id="stage" aria-hidden="true" hidden>
+    <div class="env" id="env">
+      <div class="env__back"></div>
+      <div class="env__card">
+        <p class="ec__lab">Invitation</p>
+        <p class="ec__n">Renil</p><p class="ec__amp">&amp;</p><p class="ec__n">Ashitha</p>
+      </div>
+      <div class="env__front"><i></i></div>
+      <div class="env__flap"><div class="flap__face flap__out"></div><div class="flap__face flap__in"></div></div>
+      <div class="env__seal"><div class="seal"><img src="assets/images/seal.webp" alt="" width="480" height="439"><span class="seal__mono">R&amp;A</span></div></div>
+    </div>
+  </div>
+
+  <div class="intro__ui" id="introUi">
+    <div class="intro__top">
+      <p class="intro__sub">Wedding Ceremony</p>
+      <p class="intro__names"><span>Renil</span> <i>&amp;</i> <span>Ashitha</span></p>
+      <p class="intro__dates">28 · 12 · 2026</p>
+    </div>
+    <div class="intro__bottom">
+      <button id="openBtn" class="btn" type="button">Open Invitation</button>
+      <button id="skipBtn" class="link" type="button">Skip Intro</button>
+    </div>
+  </div>
+</div>
+
+<main id="invite" tabindex="-1">
+
+  <!-- ═════════════ 02 · MAIN INVITATION ═════════════ -->
+  <section class="page page--invite" id="invitation" aria-labelledby="names">
+    <div class="invite">
+      <!-- the opened envelope the card has just been drawn from (back layer, behind the card) -->
+      <div class="invite__env r" style="--d:.05s" aria-hidden="true"><i class="invite__flap"></i></div>
+      <article class="card r" style="--d:.2s">
+        <div class="card__paper"></div>
+        <div class="card__emboss"></div>
+        <div class="card__body">
+          <p class="req req--verse r" style="--d:.7s">“The Lord has done great things for us, and we are filled with joy.”<br><span class="ref">Psalm 126:3</span></p>
+          <p class="req r" style="--d:1.05s">Together with their families, we joyfully invite you to the Wedding Ceremony of our beloved son.</p>
+          <h1 id="names" class="couple r" style="--d:1.3s">
+            <span class="n">Renil</span><span class="s">Samuel John</span>
+            <span class="amp">&amp;</span>
+            <span class="n">Ashitha</span><span class="s">Reji</span>
+          </h1>
+          <p class="son r" style="--d:1.6s">Son of Adv. John Samuel &amp; Suja John<br>Tharekkattu Kizhakethil House, Thiruvalla</p>
+          <p class="son r" style="--d:1.7s">Daughter of Reji Chacko &amp; Leelamma Reji<br>Ashitha Bhavan, Kochukonam Family, Ayur</p>
+          <div class="sep r" style="--d:1.8s" aria-hidden="true"></div>
+          <p class="date r" style="--d:2s"><span>Monday,</span> <span>28 December 2026</span></p>
+          <p class="wed__time r" style="--d:2.1s">11:00 AM</p>
+          <p class="req req--foll r" style="--d:2.2s">Followed by reception at Auditorium of St. Mary's Syrian Orthodox Church, Kottoor, Thiruvalla.</p>
+        </div>
+      </article>
+      <!-- envelope pocket + wax seal (front layer, in front of the card's lower edge) -->
+      <div class="invite__front r" style="--d:.35s" aria-hidden="true">
+        <i class="invite__pocket"></i>
+        <div class="seal"><img src="assets/images/seal.webp" alt="" width="480" height="439"><span class="seal__mono">R&amp;A</span></div>
+      </div>
+      <img class="invite__bow" src="assets/images/ribbon.webp" alt="" width="700" height="467" decoding="async">
+      <img class="invite__orchids" src="assets/images/orchids.webp" alt="" width="760" height="832" decoding="async">
+    </div>
+  </section>
+
+  <!-- ═════════════ 03 · SAVE THE DATE ═════════════ -->
+  <section class="page page--std" id="save-the-date" aria-labelledby="std-title">
+    <div class="std r">
+      <div class="art">
+        <picture>
+          <source srcset="assets/images/save-the-date.webp" type="image/webp">
+          <img src="assets/images/save-the-date.png" alt="" width="941" height="1672" loading="lazy" decoding="async">
+        </picture>
+        <div class="std__paper">
+          <h2 id="std-title" class="std__label r" style="--d:.5s">Save the Dates</h2>
+          <div class="std__rule r" style="--d:.6s" aria-hidden="true"></div>
+          <a class="std__ev r" style="--d:.8s" href="#wedding-ceremony">
+            <span class="std__d">28</span>
+            <span class="std__info">
+              <span class="std__what">Wedding Ceremony</span>
+              <span class="std__md">December <span>2026</span></span>
+              <span class="std__wd">Monday</span>
+            </span>
+          </a>
+          <p class="std__names r" style="--d:1.35s">Renil <i>&amp;</i> Ashitha</p>
+        </div>
+      </div>
+      <div class="std__count r" style="--d:1.8s">
+        <p class="cd__for" id="cdFor">Until the Wedding</p>
+        <div class="cd" id="countdown" role="timer" aria-label="Time remaining until the wedding, 28 December 2026, 11:00 AM IST">
+          <div><b id="cdD">--</b><span>Days</span></div>
+          <div><b id="cdH">--</b><span>Hours</span></div>
+          <div><b id="cdM">--</b><span>Mins</span></div>
+          <div><b id="cdS">--</b><span>Secs</span></div>
+        </div>
+        <p class="cd__done" id="cdDone" hidden>The celebration has begun</p>
+        <div class="cal">
+          <p class="cal__lab">Add to Calendar</p>
+          <div class="cal__btns">
+            <button id="cal" class="btn btn--quiet" type="button" aria-label="Add the wedding ceremony to your calendar">Wedding Ceremony</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═════════════ WEDDING CEREMONY ═════════════ -->
+  <section class="page page--wcer" id="wedding-ceremony" aria-labelledby="wcer-title">
+    <div class="wcer r">
+      <div class="eng__mat" aria-hidden="true"></div>
+      <div class="art">
+        <img src="assets/images/frame-floral.webp" alt="" width="900" height="1125" loading="lazy" decoding="async">
+        <div class="wcer__in">
+          <p class="wcer__over r" style="--d:.4s">Renil <i>&amp;</i> Ashitha</p>
+          <h2 id="wcer-title" class="r" style="--d:.5s">The Wedding<br>Ceremony</h2>
+          <div class="orn r" style="--d:.65s" aria-hidden="true"></div>
+          <p class="eng__dow r" style="--d:.8s">Monday</p>
+          <p class="eng__date r" style="--d:.95s">28 December 2026</p>
+          <p class="eng__time r" style="--d:1.15s">11:00 AM</p>
+          <div class="orn r" style="--d:1.3s" aria-hidden="true"></div>
+          <p class="eng__venue r" style="--d:1.45s">St. Mary's Orthodox Syrian Church</p>
+          <p class="eng__place r" style="--d:1.55s">Kottoor, Thiruvalla</p>
+          <a class="btn btn--gold r" style="--d:1.75s" data-map="wedding" target="_blank" rel="noopener"
+             href="https://maps.app.goo.gl/WVxvYwBAz1xa7MiY8?g_st=aw">View Location</a>
+        </div>
+    </div>
+  </section>
+
+  <!-- ═════════════ RECEPTION (no time supplied — none shown) ═════════════ -->
+  <section class="page page--rec page--wrec" id="wedding-reception" aria-labelledby="wrec-title">
+    <div class="rec rec--wed">
+      <div class="rec__env r" aria-hidden="true"><i class="rec__flap"></i></div>
+      <article class="rec__card r" style="--d:.25s">
+        <img class="rec__flourish" src="assets/images/botanical-flourish.webp" alt="" width="900" height="900" loading="lazy" decoding="async">
+        <div class="rec__in">
+          <p class="rec__over r" style="--d:.8s"><span>The Wedding Ceremony</span> Followed by</p>
+          <h2 id="wrec-title" class="rec__title r" style="--d:.95s" aria-label="Reception following the wedding ceremony">Reception</h2>
+          <div class="orn orn--sm r" style="--d:1.1s" aria-hidden="true"></div>
+          <p class="rec__venue rec__venue--long r" style="--d:1.3s">Auditorium of St. Mary's Syrian Orthodox Church</p>
+          <p class="rec__place r" style="--d:1.45s">Kottoor, Thiruvalla</p>
+          <a class="btn btn--gold r" style="--d:1.65s" data-map="weddingReception" target="_blank" rel="noopener"
+             href="https://maps.app.goo.gl/WVxvYwBAz1xa7MiY8?g_st=aw">View Location</a>
+        </div>
+      </article>
+      <img class="rec__orchids" src="assets/images/orchids.webp" alt="" width="760" height="832" loading="lazy" decoding="async">
+      <img class="rec__bow" src="assets/images/ribbon.webp" alt="" width="700" height="467" loading="lazy" decoding="async">
+    </div>
+  </section>
+
+  <!-- ═════════════ 07 · CLOSING ═════════════ -->
+  <footer class="page page--close" id="closing">
+    <img class="close__orch close__orch--l" src="assets/images/orchids.webp" alt="" width="760" height="832" loading="lazy" decoding="async">
+    <img class="close__orch close__orch--r" src="assets/images/orchids.webp" alt="" width="760" height="832" loading="lazy" decoding="async">
+    <div class="close">
+      <div class="seal seal--lg r"><img src="assets/images/seal.webp" alt="" width="480" height="439" loading="lazy" decoding="async"><span class="seal__mono">R&amp;A</span></div>
+      <p class="close__msg r" style="--d:.15s">We cordially invite you to bless and join the couple as they begin their journey together in love, faith and trust in God's plan.</p>
+      <p class="close__msg close__msg--end r" style="--d:.25s">Your presence and prayers will make our joy complete.</p>
+      <p class="wish r" style="--d:.35s">Best Compliments from</p>
+      <div class="comp">
+        <div class="comp__item r" style="--d:.5s">
+          <p class="sig">Niya and Nevyn</p>
+        </div>
+      </div>
+      <div class="sep r" style="--d:.65s" aria-hidden="true"></div>
+      <p class="close__names r" style="--d:.75s">Renil <i>&amp;</i> Ashitha</p>
+      <dl class="close__dates r" style="--d:.9s">
+        <div><dt>Wedding Ceremony</dt><dd class="close__date">28 <b>·</b> 12 <b>·</b> 2026</dd></div>
+      </dl>
+      <nav class="tools r" style="--d:1.05s" aria-label="Invitation actions">
+        <button id="share" class="btn btn--quiet" type="button">Share Invitation</button>
+        <button id="top" class="btn btn--quiet" type="button">Back to Top</button>
+      </nav>
+      <p class="credit r" style="--d:1.2s">Developed by <a href="https://sahilmuhd.com/" target="_blank" rel="noopener">Sahil</a></p>
+    </div>
+  </footer>
+</main>
+
+<!-- background music: starts on "Open Invitation" / "Skip Intro"; toggle with the button -->
+<audio id="music" src="assets/audio/wedding-music.mp3" preload="none" loop></audio>
+<button id="musicBtn" class="music" type="button" aria-pressed="false" aria-label="Play music" hidden>
+  <svg class="music__play" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l10-2v12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6.5" cy="18" r="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="16.5" cy="16" r="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+  <span class="music__bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+</button>
+
+<nav class="dots" aria-label="Invitation pages">
+  <a href="#invitation" aria-label="Invitation"></a>
+  <a href="#save-the-date" aria-label="Save the date"></a>
+  <a href="#wedding-ceremony" aria-label="Wedding ceremony"></a>
+  <a href="#wedding-reception" aria-label="Reception"></a>
+  <a href="#closing" aria-label="Best compliments"></a>
+</nav>
+</body>
+</html>

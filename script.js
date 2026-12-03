@@ -15,6 +15,9 @@
     // Background music (the <audio id="music"> file in index.html). Starts when the guest
     // taps "Open Invitation" / "Skip Intro"; the round button toggles it. Loops.
     music: { enabled: true, volume: 0.6, fadeMs: 2200 },
+    // Optional WhatsApp number (digits with country code, e.g. '919876543210') for guest wishes.
+    // Leave '' to open WhatsApp with the wish text so the guest can pick the recipient.
+    wishesPhone: '',
     // Seconds to hold on the video's last frame (names on the card) before the invitation appears.
     cardHold: 1.8,
 
@@ -23,8 +26,8 @@
     eventStart: '2026-12-28T11:00:00+05:30',
     calendar: {
       title: 'Wedding of Renil Samuel John & Ashitha Reji',
-      location: "St. Mary's Orthodox Syrian Church, Kottoor, Thiruvalla",
-      description: "Wedding Ceremony at 11:00 AM, St. Mary's Orthodox Syrian Church, Kottoor, Thiruvalla. Followed by reception at Auditorium of St. Mary's Syrian Orthodox Church, Kottoor, Thiruvalla. Location: https://maps.app.goo.gl/WVxvYwBAz1xa7MiY8?g_st=aw"
+      location: "St. Mary's Syrian Orthodox Church, Kottoor, Kaviyoor, Thiruvalla",
+      description: "Wedding Ceremony at 11:00 AM, St. Mary's Syrian Orthodox Church, Kottoor, Kaviyoor, Thiruvalla. Followed by reception at Auditorium of St. Mary's Syrian Orthodox Church, Kottoor, Kaviyoor, Thiruvalla. Location: https://maps.app.goo.gl/WVxvYwBAz1xa7MiY8?g_st=aw"
     }
   };
 
@@ -100,8 +103,8 @@
 
   const two = n => String(n).padStart(2, '0');
   const shareText = 'You are warmly invited to the wedding of Renil Samuel John & Ashitha Reji.\n' +
-    "Wedding Ceremony — Monday, 28 December 2026, 11:00 AM, St. Mary's Orthodox Syrian Church, Kottoor, Thiruvalla.\n" +
-    "Followed by reception at Auditorium of St. Mary's Syrian Orthodox Church, Kottoor, Thiruvalla.";
+    "Wedding Ceremony — Monday, 28 December 2026, 11:00 AM, St. Mary's Syrian Orthodox Church, Kottoor, Kaviyoor, Thiruvalla.\n" +
+    "Followed by reception at Auditorium of St. Mary's Syrian Orthodox Church, Kottoor, Kaviyoor, Thiruvalla.";
   if (video) {   // remember early failures (missing file etc.) so Open can fall back instantly
     const mark = () => { videoBroken = true; };
     video.addEventListener('error', mark);
@@ -299,6 +302,93 @@
     uid: 'wedding-20261228', start: Date.parse(CONFIG.eventStart), ...CONFIG.calendar,
     file: 'renil-ashitha-wedding.ics'
   }));
+
+  /* ───────────── 06 · guest wishes wall + Wishes Box form ───────────── */
+  const wishesGrid = $('wishesGrid'), wishForm = $('wishForm');
+  if (wishesGrid && wishForm) {
+    const WISHES_KEY = 'ra-guest-wishes';
+    const wishName = $('wishName'), wishText = $('wishText'), wishStatus = $('wishStatus');
+    const STYLE_CYCLE = ['paper', 'wine', 'choc', 'editorial'];
+    const STYLES = new Set(STYLE_CYCLE);
+    const el = (tag, cls, text) => {
+      const node = d.createElement(tag);
+      if (cls) node.className = cls;
+      if (text !== undefined) node.textContent = text;
+      return node;
+    };
+    const loadWishes = () => {
+      try {
+        const raw = localStorage.getItem(WISHES_KEY);
+        const list = raw ? JSON.parse(raw) : [];
+        return Array.isArray(list) ? list : [];
+      } catch (e) { return []; }
+    };
+    const saveWishes = list => {
+      try { localStorage.setItem(WISHES_KEY, JSON.stringify(list.slice(-30))); } catch (e) {}
+    };
+    function buildWishCard({ name, text, style }) {
+      const st = STYLES.has(style) ? style : 'paper';
+      const card = el('blockquote', 'qcard qcard--' + st + ' r in');
+      if (st === 'paper') {
+        const bg = el('div', 'qcard__bg'); bg.setAttribute('aria-hidden', 'true');
+        const inner = el('div', 'qcard__in');
+        const mark = el('span', 'qcard__mark', '“'); mark.setAttribute('aria-hidden', 'true');
+        inner.append(mark, el('p', 'qcard__txt', text), el('footer', 'qcard__by', name));
+        card.append(bg, inner);
+      } else if (st === 'wine') {
+        const inner = el('div', 'qcard__in');
+        inner.append(el('p', 'qcard__kicker', 'Guest Blessing'), el('p', 'qcard__txt', text), el('footer', 'qcard__by', name));
+        card.append(inner);
+      } else if (st === 'choc') {
+        const inner = el('div', 'qcard__in');
+        const orn = el('div', 'orn orn--xs'); orn.setAttribute('aria-hidden', 'true');
+        inner.append(el('p', 'qcard__kicker', 'Warm Wishes'), el('p', 'qcard__txt', text), orn, el('footer', 'qcard__by', name));
+        card.append(inner);
+      } else {
+        const s1 = el('div', 'sep sep--xs'); s1.setAttribute('aria-hidden', 'true');
+        const s2 = el('div', 'sep sep--xs'); s2.setAttribute('aria-hidden', 'true');
+        card.append(s1, el('p', 'qcard__txt', text), el('footer', 'qcard__by', name), s2);
+      }
+      return card;
+    }
+    const showStatus = (msg, err, waItem) => {
+      wishStatus.hidden = !msg;
+      wishStatus.textContent = msg;
+      wishStatus.classList.toggle('is-err', Boolean(err));
+      if (waItem) {
+        const msgTxt = 'Wedding Wishes for Renil & Ashitha\nFrom: ' + waItem.name + '\n\n"' + waItem.text + '"';
+        const phone = String(CONFIG.wishesPhone || '').replace(/\D/g, '');
+        const base = phone ? 'https://wa.me/' + phone + '?text=' : 'https://wa.me/?text=';
+        const a = el('a', 'wishform__wa', 'Send via WhatsApp');
+        a.href = base + encodeURIComponent(msgTxt);
+        a.target = '_blank';
+        a.rel = 'noopener';
+        wishStatus.appendChild(a);
+      }
+    };
+    loadWishes().forEach(item => {
+      if (item && item.name && item.text) wishesGrid.appendChild(buildWishCard(item));
+    });
+    wishForm.addEventListener('submit', e => {
+      e.preventDefault();
+      const name = wishName.value.trim();
+      const text = wishText.value.trim();
+      if (!name || !text) {
+        showStatus('Please enter both your name and your wishes.', true);
+        (!name ? wishName : wishText).focus();
+        return;
+      }
+      const list = loadWishes();
+      const item = { name, text, style: STYLE_CYCLE[list.length % STYLE_CYCLE.length] };
+      list.push(item);
+      saveWishes(list);
+      const card = buildWishCard(item);
+      wishesGrid.appendChild(card);
+      wishForm.reset();
+      showStatus('Thank you, ' + name + '! Your wishes have been sent.', false, item);
+      card.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'nearest' });
+    });
+  }
 
   /* ───────────── 07 · share + back to top ───────────── */
   $('share').addEventListener('click', async () => {

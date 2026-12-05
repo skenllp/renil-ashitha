@@ -116,7 +116,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;transform:translateZ(0
 @keyframes rise{to{transform:translateY(-56%)}}
 
 /* ---------- 2 · main invitation ---------- */
-.page--invite{padding-block:clamp(3.5rem,10svh,6rem)}
+.page--invite{padding-block:clamp(1.6rem,4.5svh,4.5rem) clamp(3rem,8svh,5.5rem)}
 .invite{--rot:-2.2deg;--fan:url(assets/images/bg-fan.webp);position:relative;width:min(87%,500px)}
 /* opened envelope: back layer behind the card, pocket + seal in front of its lower edge */
 .invite__env,.invite__front{position:absolute;left:-5.5%;right:-5.5%;top:30%;bottom:-4.5%;transform:rotate(var(--rot))}
@@ -143,6 +143,14 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;transform:translateZ(0
 .card .sep{margin:1.8rem auto}
 .date{font-weight:600;text-transform:uppercase;letter-spacing:.14em;color:var(--oxb);font-size:clamp(1.1rem,4.6vw,1.4rem);line-height:1.5}
 .date span{display:block}
+.scroll-cue{position:fixed;left:50%;bottom:max(14px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:30;height:38px;padding:0 1rem 0 .8rem;border-radius:999px;border:1px solid rgba(220,199,158,.75);background:rgba(42,10,14,.92);color:var(--gold-l);display:inline-flex;align-items:center;gap:.4rem;text-decoration:none;box-shadow:0 6px 16px rgba(0,0,0,.45),inset 0 0 0 3px rgba(42,10,14,.6),inset 0 0 0 4px rgba(184,155,106,.28);transition:opacity .35s ease,transform .35s ease,background .35s,color .35s,border-color .35s;-webkit-tap-highlight-color:transparent}
+.scroll-cue svg{width:16px;height:16px;animation:cueFloat 2.2s ease-in-out infinite}
+.scroll-cue span{font:500 .64rem/1 var(--sans);letter-spacing:.24em;margin-right:-.24em;text-transform:uppercase}
+.scroll-cue:hover{background:var(--gold-l);border-color:var(--gold-l);color:var(--wine)}
+.scroll-cue:focus-visible{outline:2px solid var(--gold-l);outline-offset:4px}
+.scroll-cue.is-off{opacity:0;transform:translate(-50%,8px);pointer-events:none}
+body.locked .scroll-cue{display:none}
+@keyframes cueFloat{0%,100%{transform:translateY(-1px)}50%{transform:translateY(3px)}}
 
 /* ---------- 3 · save the date ---------- */
 .page--std{padding-block:var(--pad)}
@@ -425,6 +433,7 @@ body.locked .dots{display:none}
   .js .rec__card.r{transform:rotate(1.4deg)}.js .rec__env.r{transform:rotate(-2.6deg)}.js .invite__env.r,.js .invite__front.r{transform:rotate(var(--rot))}.js .wed__mat.r{transform:rotate(2deg)}.js .qcard--paper.r{transform:rotate(-1deg)}.js .qcard--wine.r{transform:rotate(.9deg)}
   .intro,.intro__ui,.stage,.intro__frame,.intro__card{transition-duration:.01s}
   .music__bars i{animation:none}.music__bars i:nth-child(2){height:70%}.music__bars i:nth-child(3){height:100%}.music__bars i:nth-child(4){height:50%}
+  .scroll-cue svg{animation:none}
 }
 
 /* wedding content additions — same type system as the template */

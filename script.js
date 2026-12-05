@@ -402,6 +402,14 @@
   });
   $('top').addEventListener('click', () => scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }));
 
+  /* ───────────── hero scroll cue ───────────── */
+  const scrollCue = $('scrollCue'), heroSec = $('invitation');
+  if (scrollCue && heroSec && 'IntersectionObserver' in window) {
+    new IntersectionObserver(es => {
+      es.forEach(e => scrollCue.classList.toggle('is-off', !e.isIntersecting || e.intersectionRatio < 0.25));
+    }, { threshold: [0, 0.25] }).observe(heroSec);
+  }
+
   /* ───────────── page dots (desktop) ───────────── */
   const dots = [...d.querySelectorAll('.dots a')];
   if (dots.length && 'IntersectionObserver' in window) {
